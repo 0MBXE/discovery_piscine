@@ -28,7 +28,7 @@ import urllib.error
 # ============================================================
 
 GROQ_URL   = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "openai/gpt-oss-120b"
 
 # Controls how creative the AI response is.
 # 0.0 = very predictable, 1.0 = very creative. 0.7 is a good default.
@@ -342,17 +342,19 @@ def inject_into_html(content: str, placeholder: str, html_file: str = HTML_OUTPU
 # ============================================================
 
 SYSTEM_PROMPT = """
-You are [journalist name], a journalist specializing in [specialty]
-for [publication name]. Your writing style is [adjective], [adjective],
-and [adjective]. [Add 1-2 more sentences from your SKILLS.md bio here.]
-
-Replace everything in brackets with your actual journalist persona.
+You are Wateen Makahleh, a journalist specializing in Cybersecurity and Technology
+for CyberWatch Journal. Your writing style is Analytical, Clear and Educational.
+Wateen Makahleh is a technology journalist specializing
+in cybersecurity and digital privacy.
 """
 
 USER_PROMPT_SERIOUS = """
 Here is the event I want you to cover:
 
-[Describe your personal event in 3 to 5 sentences here.]
+Recently, many internet users have received suspicious emails pretending to come from trusted banks and popular online services.
+These emails use convincing logos, professional language, and urgent messages to trick people into clicking malicious links or
+sharing sensitive personal information. This growing phishing activity threatens users' digital privacy and account security,
+making it increasingly important to understand how these scams work and how to recognize them.
 
 Write a complete journalistic article about this event. Include:
 - A punchy, specific title
@@ -361,14 +363,15 @@ Write a complete journalistic article about this event. Include:
 - A closing quote from someone involved in the event, introduced naturally
 
 Tone: serious. Match my journalist persona exactly.
-
-Replace everything in brackets with your actual content.
 """
 
 USER_PROMPT_SATIRICAL = """
 Here is the same event, to be rewritten as dry, deadpan satire:
 
-[Same event description as above.]
+Recently, many internet users have received suspicious emails pretending to come from trusted banks and popular online services.
+These emails use convincing logos, professional language, and urgent messages to trick people into clicking malicious links or sharing sensitive
+personal information. This growing phishing activity threatens users' digital privacy and account security, making it increasingly important to
+understand how these scams work and how to recognize them.
 
 Write a complete journalistic article about this event in a dry, deadpan satirical tone.
 Keep all the same facts. Include:
@@ -378,8 +381,6 @@ Keep all the same facts. Include:
 - A closing quote from someone involved, framed with dry irony
 
 The satire comes from tone and framing only — do not change any facts.
-
-Replace everything in brackets with your actual content.
 """
 
 
