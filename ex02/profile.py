@@ -30,7 +30,7 @@ import urllib.error
 # ============================================================
 
 GROQ_URL   = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "openai/gpt-oss-120b"
 TEMPERATURE    = 0.3   # Lower than Day 0: we want consistent, predictable output
 MAX_TOKENS     = 400   # Candidate cards should be short and structured
 
@@ -325,9 +325,17 @@ def inject_cards_into_html(cards: list, html_file: str = HTML_OUTPUT_FILE) -> No
 # ============================================================
 
 SYSTEM_PROMPT = """
-[Define your system prompt here.
-What role does the AI play? What exact output format must it follow?
-Replace everything between these triple quotes with your actual prompt.]
+You are an experienced HR recruiter.
+Analyze candidate profiles professionally and objectively.
+Always respond using exactly these three fields:
+PROFILE: One sentence describing the candidate's name, current or last role, and relevant experience.
+STRENGTHS: A maximum of three key skills, separated by commas.
+WATCH OUT: One sentence identifying a relevant gap, missing information, or potential concern.
+
+Use only information provided in the candidate profile.
+Never invent qualifications, skills, or experience.
+Keep the response concise and professional.
+Never add introductions or conclusions outside these three fields.
 """
 
 USER_PROMPT_TEMPLATE = """
